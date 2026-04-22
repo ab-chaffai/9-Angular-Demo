@@ -1,0 +1,89 @@
+<p-toast position="top-right" />
+
+<div class="p-4">
+  <div class="card shadow-sm" style="max-width: 600px; margin: auto;">
+    <div class="card-header bg-dark text-white d-flex align-items-center gap-2">
+      <i class="pi pi-plus-circle"></i>
+      <span class="fw-semibold">Nouveau Produit</span>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="productForm">
+
+        <!-- Name -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Nom du produit</label>
+          <input pInputText
+                 formControlName="name"
+                 placeholder="Ex: Laptop, Phone..."
+                 class="w-100"
+                 (keydown)="$event.key >= '0' && $event.key <= '9' ? $event.preventDefault() : null" />
+          @if (productForm.get('name')?.errors?.['required'] && productForm.get('name')?.touched) {
+            <small class="text-danger">
+              <i class="pi pi-exclamation-circle me-1"></i>
+              Le nom est requis
+            </small>
+          }
+          @if (productForm.get('name')?.errors?.['minlength'] && productForm.get('name')?.touched) {
+            <small class="text-danger">
+              <i class="pi pi-exclamation-circle me-1"></i>
+              Minimum 3 caractères requis
+            </small>
+          }
+          @if (productForm.get('name')?.errors?.['pattern'] && productForm.get('name')?.touched) {
+            <small class="text-danger">
+              <i class="pi pi-exclamation-circle me-1"></i>
+              Lettres uniquement, pas de chiffres
+            </small>
+          }
+        </div>
+
+        <!-- Price -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Prix (€)</label>
+          <p-inputNumber formControlName="price"
+                         mode="currency"
+                         currency="EUR"
+                         locale="fr-FR"
+                         [min]="0"
+                         class="w-100" />
+          @if (productForm.get('price')?.errors?.['required'] && productForm.get('price')?.touched) {
+            <small class="text-danger">
+              <i class="pi pi-exclamation-circle me-1"></i>
+              Le prix est requis
+            </small>
+          }
+          @if (productForm.get('price')?.errors?.['min'] && productForm.get('price')?.touched) {
+            <small class="text-danger">
+              <i class="pi pi-exclamation-circle me-1"></i>
+              Le prix doit être supérieur à 0
+            </small>
+          }
+        </div>
+
+        <!-- Checked -->
+        <div class="mb-4 d-flex align-items-center gap-2">
+          <p-checkbox formControlName="checked"
+                      [binary]="true"
+                      inputId="checked" />
+          <label for="checked" class="form-label mb-0">Disponible en stock</label>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex gap-2 justify-content-end">
+          <p-button label="Réinitialiser"
+                    icon="pi pi-refresh"
+                    severity="secondary"
+                    [outlined]="true"
+                    (onClick)="handleReset()" />
+          <p-button label="Enregistrer"
+                    icon="pi pi-save"
+                    severity="success"
+                    [disabled]="productForm.invalid"
+                    (onClick)="handleSave()" />
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

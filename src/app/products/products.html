@@ -1,0 +1,68 @@
+<!--pour demarrer JSON-SERVER: json-server -w .\data\db.json -p 8089-->
+<p-toast position="top-right" />
+<p-confirmDialog />
+<div class="p-3">
+  <div class="card">
+    <div class="card-body">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h3 class="card-title mb-0">List Of Products</h3>
+        <!-- Search form -->
+        <form class="d-flex input-group" style="width: 25%;">
+          <input [(ngModel)]="keyword"
+                 name="keyword"
+                 type="search"
+                 class="form-control"
+                 placeholder="Search"
+                 aria-label="Search"
+                 (input)="searchProducts()"
+                 (search)="searchProducts()" />
+          <button (click)="searchProducts()" class="btn btn-primary" type="button">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+        <!-- Search form -->
+      </div>
+
+      <table class="table table-bordered table-hover table-striped align-middle">
+        <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th class="text-center">Checked</th>
+          <th class="text-center">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (product of products(); track $index) {
+            <tr>
+              <td>{{ product.id }}</td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.price }}</td>
+              <td class="text-center">
+                <button (click)="handleCheckedProduct(product)"
+                        [class]="product.checked ? 'btn btn-sm btn-success' : 'btn btn-sm btn-danger'">
+                  <i [class]="product.checked ? 'bi bi-check-lg' : 'bi bi-x-lg'"></i>
+                </button>
+              </td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-warning me-2">
+                  <i class="bi bi-pencil-fill"></i> Edit
+                </button>
+                <button (click)="handleDeleteProduct(product)" class="btn btn-sm btn-danger">
+                  <i class="bi bi-trash-fill"></i> Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <p-paginator
+        [rows]="rows"
+        [totalRecords]="totalRecords()"
+        [first]="first"
+        [rowsPerPageOptions]="[3, 5, 10]"
+        (onPageChange)="onPageChange($event)" />
+    </div>
+  </div>
+</div>
